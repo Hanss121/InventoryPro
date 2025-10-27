@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Struk Kasir</title>
+        <style>
+            /* Atur ukuran struk dan font */
+            @media print {
+                @page {
+                    size: 50mm 50mm; /* Lebar 58mm, tinggi mengikuti konten */
+                    margin: 0; /* Hilangkan margin default printer */
+                }
+                /* body {
+                    width: 58mm;
+                    margin: 0;
+                    padding: 0;
+                } */
+            }
+            body {
+                width: 58mm;
+                font-family: "Courier New", monospace;
+                font-size: 12px;
+                margin: 0;
+                padding: 5px;
+            }
+
+            /* Tengah teks untuk header/footer */
+            .center {
+                text-align: center;
+            }
+
+            /* Item baris key-value (subtotal, total, pembayaran, dll) */
+            .item {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap; /* agar nama panjang bisa wrap */
+                margin-bottom: 2px;
+            }
+            .item .label {
+                font-weight: normal;
+            }
+            .item .value {
+                font-weight: bold;
+            }
+
+            /* Produk list */
+            .produk-item {
+                margin-bottom: 4px;
+                word-break: break-word; /* nama produk panjang otomatis wrap */
+            }
+            .produk-item .produk-nama {
+                font-weight: bold;
+                font-size: 12px;
+            }
+            .produk-item .produk-detail {
+                display: flex;
+                justify-content: space-between;
+                font-size: 11px;
+                font-weight: bold;
+            }
+
+            /* Garis pemisah */
+            .hr {
+                border-top: 1px dashed #000;
+                margin: 4px 0;
+            }
+
+            /* Footer struk */
+            .footer {
+                text-align: center;
+                margin-top: 8px;
+                font-size: 11px;
+            }
+        </style>
+    </head>
+    <body onload="renderStruk()">
+        <div id="struk">
+            <div class="center">
+                <strong id="tokoNama">Toko AB ROOF & TRUSS</strong><br />
+                <strong id="slogan">Baja Ringan Dan Plavon PVC</strong><br />
+                <span id="tokoAlamat">
+                    Gang Gapura Bata, Dusun Dempel Kulon Kali, RT.05 / RW.09,
+                    Kebonbatur, Mranggen, Demak, 59567 </span
+                ><br />
+                <span id="tokoTelp">Telp: 0895-3652-04345</span>
+            </div>
+
+            <hr />
+
+            <div>Kode: <span id="kodeTransaksi"></span></div>
+            <div>Tanggal: <span id="tanggal"></span></div>
+            <div>Kasir: <span id="kasir"></span></div>
+            <div>Pembeli: <span id="pembeli"></span></div>
+
+            <hr />
+
+            <div id="produkList"></div>
+
+            <hr />
+
+            <div class="item">
+                <span>Subtotal</span><span id="subtotal"></span>
+            </div>
+            <div class="item" id="diskonRow" style="display: none">
+                <span>Diskon</span><span id="diskon"></span>
+            </div>
+            <div class="item" id="ongkirRow" style="display: none">
+                <span>Ongkir</span><span id="ongkir"></span>
+            </div>
+            <div class="item" id="returnRow" style="display: none">
+                <span>Return</span><span id="return"></span>
+            </div>
+
+            <div class="item">
+                <strong>Total</strong><strong id="total"></strong>
+            </div>
+            <div class="item">
+                <span>Pembayaran</span><span id="pembayaran"></span>
+            </div>
+            <div class="item" id="kembalianRow" style="display: none">
+                <span>Kembalian</span><span id="kembalian"></span>
+            </div>
+            <div class="item" id="sisaRow" style="display: none">
+                <span>Belom dibayar</span><span id="sisa"></span>
+            </div>
+
+            <hr />
+
+            <div class="center">
+                Terima kasih telah berbelanja<br />
+                Silahkan Datang Kembali dan Terimakasih
+            </div>
+        </div>
+
+        <script>
+            function formatRupiah(num) {
+                return "Rp" + Number(num).toLocaleString("id-ID");
+            }
+
+            function renderStruk() {
+                const trx = JSON.parse(localStorage.getItem("strukData"));
+                if (!trx) return alert("Data struk tidak ditemukan");
+
+                // Isi info utama
+                document.getElementById("kodeTransaksi").textContent = trx.kode;
+                document.getElementById("tanggal").textContent = trx.tanggal;
+                document.getElementById("kasir").textContent = trx.kasir;
+                document.getElementById("pembeli").textContent = trx.pembeli;
+
+                // Produk
+                produkList.innerHTML = trx.produk
+                    .map(
+                        (p) => `
+                    <div style="margin-bottom: 4px;">
+                        <div style="font-weight: bold;">${p.nama}</div>
+                        <div class="item" style="font-size: 11px; font-weight: bold;">
+                            <span>${p.jumlah} x ${formatRupiah(p.harga)}</span>
+                            <span>= ${formatRupiah(p.total)}</span>
+                        </div>
+                    </div>`
+                    )
+                    .join("");
+
+                // Ringkasan
+                document.getElementById("subtotal").textContent = formatRupiah(
+                    trx.subtotal
+                );
+
+                if (trx.diskon > 0) {
+                    document.getElementById("diskonRow").style.display = "flex";
+                    document.getElementById("diskon").textContent =
+                        "- " + formatRupiah(trx.diskon);
+                }
+
+                if (trx.ongkir > 0) {
+                    document.getElementById("ongkirRow").style.display = "flex";
+                    document.getElementById("ongkir").textContent =
+                        "+ " + formatRupiah(trx.ongkir);
+                }
+
+                if (trx.totalReturn > 0) {
+                    document.getElementById("returnRow").style.display = "flex";
+                    document.getElementById("return").textContent =
+                        "- " + formatRupiah(trx.totalReturn);
+                }
+
+                document.getElementById("total").textContent = formatRupiah(
+                    trx.totalSetelahReturn
+                );
+                document.getElementById("pembayaran").textContent =
+                    formatRupiah(trx.pembayaran);
+
+                if (trx.kembalian > 0) {
+                    document.getElementById("kembalianRow").style.display =
+                        "flex";
+                    document.getElementById("kembalian").textContent =
+                        formatRupiah(trx.kembalian);
+                }
+
+                if (trx.sisaBayar > 0) {
+                    document.getElementById("sisaRow").style.display = "flex";
+                    document.getElementById("sisa").textContent = formatRupiah(
+                        trx.sisaBayar
+                    );
+                }
+
+                setTimeout(() => window.print(), 500);
+            }
+        </script>
+    </body>
+</html>

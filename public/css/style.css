@@ -1,0 +1,304 @@
+/* Font & Body */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+}
+
+/* Wrapper */
+#wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+#sidebar-wrapper {
+    width: 250px;
+    background-color: #343a40;
+    color: white;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+}
+
+/* Sidebar heading */
+#sidebar-wrapper .sidebar-heading {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+/* Sidebar logo */
+.logo {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: rotate(10deg);
+}
+
+/* Sidebar links */
+#sidebar-wrapper .list-group-item {
+    background-color: #343a40;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#sidebar-wrapper .list-group-item:hover,
+#sidebar-wrapper .list-group-item.active {
+    background-color: #495057;
+    color: #fff;
+    border-radius: 0.5rem;
+}
+
+/* Page content */
+#page-content-wrapper {
+    margin-left: 250px;
+    padding: 2rem;
+    flex: 1;
+    transition: margin-left 0.3s ease;
+}
+
+/* Buttons custom */
+.btn-custom {
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 0.5rem;
+    transition: background 0.3s ease;
+}
+
+.btn-custom:hover {
+    background-color: #0056b3;
+}
+
+/* Cards */
+.card-custom {
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.card-custom:hover {
+    transform: translateY(-5px);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        width: 200px;
+    }
+
+    #page-content-wrapper {
+        margin-left: 200px;
+        padding: 1rem;
+    }
+}
+/* Body & Font */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Header */
+.page-header h3 {
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.page-header p {
+    color: #6c757d;
+    margin: 0;
+}
+
+/* Tombol */
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #212529;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+}
+
+.btn-secondary:hover {
+    background-color: #e9ecef;
+}
+
+/* Input & Select */
+.form-control {
+    border-radius: 0.5rem;
+    border: 1px solid #ced4da;
+    padding: 0.5rem 0.75rem;
+}
+
+.form-control:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    border-color: #2563eb;
+}
+
+.form-select {
+    border-radius: 0.5rem;
+    border: 1px solid #ced4da;
+    padding: 0.5rem;
+}
+
+/* Table */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.table th,
+.table td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.table .status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-available {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-unavailable {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Tabel aksi tombol */
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+}
+
+.btn-info {
+    background-color: #0ea5e9;
+    border-color: #0ea5e9;
+    color: #fff;
+}
+
+.btn-info:hover {
+    background-color: #0284c7;
+    border-color: #0284c7;
+}
+
+.btn-warning {
+    background-color: #facc15;
+    border-color: #facc15;
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background-color: #eab308;
+    border-color: #eab308;
+}
+
+.btn-danger {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+}
+
+/* Modal */
+.modal-content {
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background-color: #2563eb;
+    color: #fff;
+    border-bottom: none;
+    padding: 0.75rem 1rem;
+}
+
+.modal-body {
+    padding: 1rem 1.5rem;
+}
+
+.modal-footer {
+    padding: 0.75rem 1rem;
+    border-top: none;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+.modal > div {
+    margin: auto;
+}
+/* Batasan lebar maksimal untuk mobile */
+@media (max-width: 350px) {
+    .input-wrapper {
+        display: flex;
+        gap: 4px; /* jarak antar input */
+        flex-wrap: nowrap; /* tetap sejajar */
+        max-width: 200px; /* lebar total wrapper */
+        margin: 0 auto; /* center di layar */
+    }
+
+    .input-wrapper input {
+        flex: 1; /* sama-sama memanfaatkan lebar wrapper */
+        max-width: 50%; /* agar dua input muat maksimal 350px */
+        box-sizing: border-box;
+    }
+}
+/* Sembunyikan sidebar di layar kecil */
+@media (max-width: 350px) {
+    .sidebar {
+        display: none !important; /* paksa sembunyikan */
+    }
+
+    .main-content {
+        width: 100%; /* paksa konten utama pakai full width */
+        padding: 0 5px; /* beri sedikit padding jika perlu */
+    }
+}
